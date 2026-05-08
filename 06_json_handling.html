@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>JSON</title></head>
+<body>
+  <button onclick="demo()">Run JSON Demo</button>
+  <pre id="out"></pre>
+
+  <script>
+    function demo() {
+      // 1. Parse JSON string → object
+      let jsonStr = '{"name":"Alice","age":20,"subjects":["Math","Science"]}';
+      let obj = JSON.parse(jsonStr);
+
+      // 2. Stringify object → JSON string
+      let student = { id: 1, name: "Bob", marks: 85 };
+      let str = JSON.stringify(student);
+
+      // 3. Array of objects
+      let students = [
+        { name: "Alice", marks: 90 },
+        { name: "Bob",   marks: 75 }
+      ];
+
+      // 4. localStorage with JSON
+      localStorage.setItem("user", JSON.stringify({ name: "Dave" }));
+      let stored = JSON.parse(localStorage.getItem("user"));
+
+      document.getElementById("out").textContent =
+        "Parsed: " + obj.name + ", " + obj.subjects.join(", ") +
+        "\nStringified: " + str +
+        "\nArray[0]: " + students[0].name +
+        "\nLocalStorage: " + stored.name;
+    }
+  </script>
+</body>
+</html>

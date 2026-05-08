@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS</title>
+<style>
+  /* FLEXBOX */
+  .flex { display: flex; gap: 10px; }
+  .flex div { background: blue; color: white; padding: 20px; }
+
+  /* GRID */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .grid div { background: green; color: white; padding: 20px; }
+
+  /* ANIMATION */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-20px); }
+  }
+  .box { width: 60px; height: 60px; background: red; animation: bounce 1s infinite; }
+
+  /* TRANSITION */
+  .btn {
+    padding: 10px 20px; background: blue; color: white; border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn:hover { background: darkblue; transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+  <h2>Flexbox</h2>
+  <div class="flex">
+    <div>A</div><div>B</div><div>C</div>
+  </div>
+
+  <h2>Grid</h2>
+  <div class="grid">
+    <div>1</div><div>2</div><div>3</div>
+  </div>
+
+  <h2>Animation</h2>
+  <div class="box"></div>
+
+  <h2>Transition</h2>
+  <button class="btn">Hover Me</button>
+
+</body>
+</html>

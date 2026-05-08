@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .box { width:80px; height:80px; background:blue; color:white; display:inline-block; text-align:center; line-height:80px; }
+    .panel-body { display:none; padding:8px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="b">Box</div><br><br>
+  <button id="hide">Hide</button>
+  <button id="show">Show</button>
+  <button id="color">Change Color</button>
+
+  <hr>
+  <input id="item" placeholder="Add item">
+  <button id="add">Add</button>
+  <ul id="list"><li>Item 1</li></ul>
+
+  <hr>
+  <div class="panel-header" style="cursor:pointer;background:#eee;padding:8px;">Click to Toggle</div>
+  <div class="panel-body">Hidden content revealed!</div>
+
+  <hr>
+  <button id="ajax">Load User (AJAX)</button>
+  <p id="result"></p>
+
+  <script>
+    $(document).ready(function() {
+      // Hide / Show / Color
+      $("#hide").click(() => $("#b").hide(400));
+      $("#show").click(() => $("#b").show(400));
+      $("#color").click(() => $("#b").css("background", "red"));
+
+      // Add to list
+      $("#add").click(function() {
+        let val = $("#item").val();
+        if (val) { $("#list").append("<li>" + val + "</li>"); $("#item").val(""); }
+      });
+
+      // Remove on double-click
+      $("#list").on("dblclick", "li", function() { $(this).remove(); });
+
+      // Accordion toggle
+      $(".panel-header").click(function() {
+        $(".panel-body").slideToggle();
+      });
+
+      // AJAX
+      $("#ajax").click(function() {
+        $.get("https://jsonplaceholder.typicode.com/users/1", function(data) {
+          $("#result").text(data.name + " | " + data.email);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

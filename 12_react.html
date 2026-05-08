@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+  const { useState, useEffect } = React;
+
+  // useState
+  function Counter() {
+    const [count, setCount] = useState(0);
+    return (
+      <div>
+        <h3>Counter: {count}</h3>
+        <button onClick={() => setCount(count + 1)}>+</button>
+        <button onClick={() => setCount(count - 1)}>-</button>
+      </div>
+    );
+  }
+
+  // useEffect
+  function Timer() {
+    const [sec, setSec] = useState(0);
+    useEffect(() => {
+      const id = setInterval(() => setSec(s => s + 1), 1000);
+      return () => clearInterval(id);   // cleanup
+    }, []);
+    return <h3>Timer: {sec}s</h3>;
+  }
+
+  // Props + List
+  function Item({ name }) {
+    return <li>{name}</li>;
+  }
+
+  function List() {
+    const items = ["Alice", "Bob", "Carol"];
+    return (
+      <ul>
+        {items.map((n, i) => <Item key={i} name={n} />)}
+      </ul>
+    );
+  }
+
+  // App
+  function App() {
+    return (
+      <div>
+        <h1>React Hooks</h1>
+        <Counter />
+        <Timer />
+        <List />
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

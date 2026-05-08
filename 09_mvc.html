@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>MVC</title></head>
+<body>
+  <h2>MVC — Student App</h2>
+  <input id="name" placeholder="Name">
+  <input id="course" placeholder="Course">
+  <button onclick="Controller.add()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    // MODEL — data
+    const Model = {
+      students: [],
+      add(name, course) { this.students.push({ name, course }); },
+      getAll() { return this.students; }
+    };
+
+    // VIEW — UI
+    const View = {
+      render(students) {
+        document.getElementById("list").innerHTML =
+          students.map(s => `<li>${s.name} - ${s.course}</li>`).join("");
+      }
+    };
+
+    // CONTROLLER — connects Model & View
+    const Controller = {
+      add() {
+        let name   = document.getElementById("name").value;
+        let course = document.getElementById("course").value;
+        if (!name || !course) return alert("Fill all fields");
+        Model.add(name, course);
+        View.render(Model.getAll());
+        document.getElementById("name").value = "";
+        document.getElementById("course").value = "";
+      }
+    };
+  </script>
+</body>
+</html>

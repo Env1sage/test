@@ -1,0 +1,34 @@
+AWS DEPLOYMENT — QUICK STEPS
+=============================
+
+OPTION A: EC2 (Node.js app)
+-----------------------------
+1. AWS Console → EC2 → Launch Instance (Ubuntu, t2.micro free)
+2. Create Key Pair → download .pem file
+3. Allow ports: 22 (SSH), 80 (HTTP), 3000 (Node)
+4. SSH into server:
+     ssh -i key.pem ubuntu@<EC2_IP>
+5. Install Node:
+     sudo apt update && sudo apt install -y nodejs npm
+6. Upload app:
+     scp -i key.pem -r ./app ubuntu@<EC2_IP>:/home/ubuntu/
+7. Run:
+     cd app && npm install && node server.js
+8. Access: http://<EC2_IP>:3000
+
+
+OPTION B: S3 (Static HTML/CSS)
+--------------------------------
+1. Create S3 Bucket → uncheck "Block public access"
+2. Upload index.html, CSS, JS files
+3. Properties → Static Website Hosting → Enable
+4. Set Bucket Policy (allow public read)
+5. Access via S3 website URL
+
+
+OPTION C: Elastic Beanstalk (Easiest)
+---------------------------------------
+1. eb init          (setup project)
+2. eb create env    (create environment)
+3. eb deploy        (deploy app)
+4. eb open          (open browser)

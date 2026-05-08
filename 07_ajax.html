@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>AJAX</title></head>
+<body>
+  <button onclick="xhrGet()">XHR GET</button>
+  <button onclick="fetchGet()">Fetch GET</button>
+  <button onclick="fetchPost()">Fetch POST</button>
+  <pre id="out">Click a button...</pre>
+
+  <script>
+    const out = document.getElementById("out");
+
+    // 1. XMLHttpRequest GET
+    function xhrGet() {
+      let xhr = new XMLHttpRequest();
+      xhr.open("GET", "https://jsonplaceholder.typicode.com/users/1", true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          let data = JSON.parse(xhr.responseText);
+          out.textContent = "XHR: " + data.name + " | " + data.email;
+        }
+      };
+      xhr.send();
+    }
+
+    // 2. Fetch GET
+    function fetchGet() {
+      fetch("https://jsonplaceholder.typicode.com/posts/1")
+        .then(res => res.json())
+        .then(data => out.textContent = "Fetch GET: " + data.title)
+        .catch(err => out.textContent = "Error: " + err);
+    }
+
+    // 3. Fetch POST
+    function fetchPost() {
+      fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "Test", body: "Hello", userId: 1 })
+      })
+        .then(res => res.json())
+        .then(data => out.textContent = "POST Response ID: " + data.id)
+        .catch(err => out.textContent = "Error: " + err);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+GITHUB VERSION CONTROL — QUICK REFERENCE
+==========================================
+
+SETUP
+------
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+
+BASIC COMMANDS
+---------------
+git init                        create new repo
+git status                      check changes
+git add .                       stage all files
+git add filename                stage one file
+git commit -m "message"         save snapshot
+git log --oneline               view history
+
+GITHUB (REMOTE)
+----------------
+git remote add origin <url>     link to GitHub
+git push -u origin main         first push
+git push                        push changes
+git pull                        get latest changes
+git clone <url>                 copy repo
+
+BRANCHING
+----------
+git branch feature              create branch
+git checkout feature            switch branch
+git checkout -b feature         create + switch
+git merge feature               merge into current
+git branch -d feature           delete branch
+
+UNDO
+-----
+git restore filename            discard file changes
+git reset --soft HEAD~1         undo last commit (keep files)
+
+.gitignore
+-----------
+node_modules/
+.env
+*.log
+
+FULL WORKFLOW EXAMPLE
+----------------------
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/user/repo.git
+git push -u origin main

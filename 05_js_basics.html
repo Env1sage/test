@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>JS Basics</title></head>
+<body>
+
+  <button onclick="demo()">Run JS</button>
+  <button onclick="changeText()">Change Text</button>
+  <p id="msg">Hello</p>
+  <input id="box" type="text" placeholder="Type here" oninput="show(this.value)">
+
+  <script>
+    // Variables
+    let name = "Alice";
+    const age = 20;
+
+    // Function
+    function greet(n) {
+      return "Hello " + n;
+    }
+
+    // Arrow function
+    const square = n => n * n;
+
+    // Array & Object
+    let marks = [80, 90, 70];
+    let student = { name: "Alice", age: 20 };
+
+    // If-else, loop
+    function demo() {
+      let result = "";
+      for (let i = 1; i <= 3; i++) result += i + " ";
+      let grade = age >= 18 ? "Adult" : "Minor";
+      alert(greet(name) + "\nSquare(5)=" + square(5) + "\nLoop: " + result + "\n" + grade);
+    }
+
+    // DOM
+    function changeText() {
+      document.getElementById("msg").textContent = "Text Changed!";
+      document.getElementById("msg").style.color = "red";
+    }
+
+    function show(val) {
+      document.getElementById("msg").textContent = "You typed: " + val;
+    }
+
+    // Event listener
+    document.getElementById("box").addEventListener("keyup", function(e) {
+      console.log("Key pressed:", e.key);
+    });
+  </script>
+
+</body>
+</html>
